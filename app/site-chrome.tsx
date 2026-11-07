@@ -6,11 +6,11 @@ import AnimatedBrand from "./animated-brand";
 import "./site-chrome.css";
 
 const primaryNav = [
+  ["Building Intelligence", "https://app.cinci360.com/"],
   ["Floor Plans", "/floor-plans"],
   ["Scan to Engineering", "/scan-to-bim-revit-cad"],
   ["Due Diligence", "/due-diligence"],
   ["IT Services", "/it-services"],
-  ["From the Field", "/podcast"],
 ] as const;
 
 const socialLinks = [
@@ -50,7 +50,9 @@ export function SiteHeader() {
     <AnimatedBrand/>
     <button className={open?"global-menu-button open":"global-menu-button"} aria-label="Toggle site navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><span/><span/></button>
     <nav className={open?"global-nav open":"global-nav"} aria-label="Primary navigation">
-      {primaryNav.map(([label,href])=><Link key={href} href={href} onClick={closeNav}>{label}</Link>)}
+      {primaryNav.map(([label,href])=>href.startsWith("http")
+        ? <a key={href} href={href} onClick={closeNav}>{label}</a>
+        : <Link key={href} href={href} onClick={closeNav}>{label}</Link>)}
       <HeaderContact mobile onClick={closeNav}/>
     </nav>
     <HeaderContact/>
@@ -67,6 +69,7 @@ export function SiteFooter() {
         <Link href="/3d-laser-scanning-cincinnati">Laser Scanning</Link>
         <Link href="/scan-to-bim-revit-cad">Scan to Engineering</Link>
         <Link href="/due-diligence">Due Diligence</Link>
+        <a href="https://app.cinci360.com/">Building Intelligence</a>
         <Link className="footer-project-cta" href="/#contact">Request a Survey</Link>
       </nav>
       <nav className="compact-footer-social" aria-label="Social links">
@@ -74,7 +77,7 @@ export function SiteFooter() {
       </nav>
     </div>
     <div style={{textAlign:"center",fontSize:"0.75rem",padding:"0.5rem 1rem 1rem",opacity:0.75}}>
-      © {new Date().getFullYear()} Cinci360 · <Link href="/podcast">Tales from the Field</Link> · <Link href="/answers">FAQ</Link>
+      © {new Date().getFullYear()} Cinci360 · <Link href="/answers">FAQ</Link>
     </div>
   </footer>;
 }
