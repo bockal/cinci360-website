@@ -81,7 +81,7 @@ export default function Home() {
         <div className="bi-wrap bi-hero-layout">
           <div className="bi-hero-copy">
             <p className="bi-kicker">Cinci360 platform</p>
-            <h1 id="bi-title">Building<br className="bi-desktop-break" /> Intelligence</h1>
+            <h1 id="bi-title">Building Intelligence</h1>
             <p className="bi-tagline">Capture reality. Unlock intelligence. Build beyond it.</p>
             <p>Immersive 3D environments and spatial tools help you understand, operate and improve real places. Powered by Cinci360’s reality capture, LiDAR surveying and scan-to-engineering services.</p>
             <div className="bi-actions">
@@ -89,23 +89,23 @@ export default function Home() {
               <a className="bi-button bi-outline" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <figure className="bi-hero-art">
-            <Image
-              src={`${imagePath}/mount-adams-hero.webp`}
-              width={1200}
-              height={675}
-              sizes="(max-width: 760px) 95vw, 55vw"
-              fetchPriority="high"
-              loading="eager"
-              alt="Colorized view of historic Mount Adams, with a Cinci360 surveyor and laser scanner in the lower-left foreground."
-            />
-            <figcaption>
-              <span>Mount Adams · Cincinnati, Ohio</span>
-              <strong>A planned historical 3D tour of Mount Adams and Nicholas Longworth’s vineyard story.</strong>
-              <small>Colorized composite using a historic photograph attributed to Nelson Ronsheim.</small>
-            </figcaption>
-          </figure>
         </div>
+        <figure className="bi-hero-art">
+          <Image
+            src={`${imagePath}/mount-adams-hero.webp`}
+            width={1200}
+            height={675}
+            sizes="100vw"
+            fetchPriority="high"
+            loading="eager"
+            alt="Colorized view of historic Mount Adams, with a Cinci360 surveyor and laser scanner in the lower-left foreground."
+          />
+          <figcaption>
+            <span>Mount Adams · Cincinnati, Ohio</span>
+            <strong>A planned historical 3D tour of Mount Adams and Nicholas Longworth’s vineyard story.</strong>
+            <small>Colorized composite using a historic photograph attributed to Nelson Ronsheim.</small>
+          </figcaption>
+        </figure>
       </section>
 
       <section id="platform" className="bi-band bi-dark bi-platform" aria-labelledby="bi-platform-title">
