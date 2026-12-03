@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
 import AnimatedBrand from "./animated-brand";
 import "./site-chrome.css";
+import "./homepage-chrome.css";
 
 const primaryNav = [
   ["Building Intelligence", "https://app.cinci360.com/"],
@@ -30,9 +32,11 @@ function SocialIcon({ icon }: { icon: (typeof socialLinks)[number][2] }) {
   return <span aria-hidden="true">{icon}</span>;
 }
 
-function HeaderContact({ mobile = false, onClick }: { mobile?: boolean; onClick?: () => void }) {
+function HeaderContact({ mobile = false, home = false, onClick }: { mobile?: boolean; home?: boolean; onClick?: () => void }) {
   return <div className={mobile ? "header-contact header-contact-mobile" : "header-contact"}>
-    <Link className="global-header-cta" href="/#contact" onClick={onClick}>Start a project</Link>
+    {home
+      ? <a className="global-header-cta" href="/contact" onClick={onClick}>Request a quote</a>
+      : <Link className="global-header-cta" href="/#contact" onClick={onClick}>Start a project</Link>}
     <a className="header-whatsapp" href="https://wa.me/qr/YPZUSO4MFOSQO1?s=r" target="_blank" rel="noopener noreferrer" aria-label="Chat with Cinci360 on WhatsApp" onClick={onClick}>
       <img src="/images/whatsapp-qr.svg" width="64" height="64" alt="Cinci360 WhatsApp QR code"/>
     </a>
@@ -40,22 +44,51 @@ function HeaderContact({ mobile = false, onClick }: { mobile?: boolean; onClick?
 }
 
 export function SiteHeader() {
-  const [open,setOpen]=useState(false);
+  const home = usePathname() === "/";
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const services = useRef<HTMLDetailsElement>(null);
 
   const closeNav = () => {
     setOpen(false);
+    if (services.current) services.current.open = false;
   };
 
-  return <header className="global-header">
-    <AnimatedBrand/>
-    <button className={open?"global-menu-button open":"global-menu-button"} aria-label="Toggle site navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><span/><span/></button>
-    <nav className={open?"global-nav open":"global-nav"} aria-label="Primary navigation">
-      {primaryNav.map(([label,href])=>href.startsWith("http")
+  return <header className={home ? "global-header bi-header" : "global-header"} onKeyDown={(event) => {
+    if (event.key !== "Escape") return;
+    if (services.current?.open) {
+      services.current.open = false;
+      services.current.querySelector("summary")?.focus();
+    } else if (open) {
+      closeNav();
+      menuButton.current?.focus();
+    }
+  }}>
+    {home && <a className="bi-skip" href="#main-content">Skip to content</a>}
+    <div className="header-brand"><AnimatedBrand/>{home && <span className="bi-brand-label">Building Intelligence</span>}</div>
+    <button ref={menuButton} className={open?"global-menu-button open":"global-menu-button"} aria-label="Toggle site navigation" aria-expanded={open} aria-controls="site-primary-nav" onClick={() => open ? closeNav() : setOpen(true)}><span/><span/></button>
+    <nav id="site-primary-nav" className={open?"global-nav open":"global-nav"} aria-label="Primary navigation">
+      {home ? <>
+        <a href="#platform" onClick={closeNav}>Platform</a>
+        <a href="#demos" onClick={closeNav}>Demonstrations</a>
+        <details className="bi-nav-services" ref={services} onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+        }}>
+          <summary>Services</summary>
+          <div>
+            <Link href="/3d-laser-scanning-cincinnati" onClick={closeNav}>LiDAR Surveying</Link>
+            {primaryNav.slice(1).map(([label, href]) => <Link key={href} href={href} onClick={closeNav}>{label}</Link>)}
+          </div>
+        </details>
+        <a href="#projects" onClick={closeNav}>Projects</a>
+        <a href="#team" onClick={closeNav}>About</a>
+        <a href="/contact" onClick={closeNav}>Contact</a>
+      </> : primaryNav.map(([label,href])=>href.startsWith("http")
         ? <a key={href} href={href} onClick={closeNav}>{label}</a>
         : <Link key={href} href={href} onClick={closeNav}>{label}</Link>)}
-      <HeaderContact mobile onClick={closeNav}/>
+      <HeaderContact home={home} mobile onClick={closeNav}/>
     </nav>
-    <HeaderContact/>
+    <HeaderContact home={home}/>
   </header>;
 }
 

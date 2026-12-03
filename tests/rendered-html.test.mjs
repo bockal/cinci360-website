@@ -31,11 +31,27 @@ test("renders production SEO metadata", async () => {
   );
   const html = await response.text();
   assert.doesNotMatch(html, developmentPreviewMeta);
-  assert.match(html, /<form[^>]+action=["']https:\/\/formsubmit\.co\/aubrey@cinci360\.com["'][^>]+method=["']POST["']/i);
-  assert.match(html, /<source[^>]+srcSet=["']\/images\/workflows\/cinci360-tenure-hero-mobile\.webp["']/i);
-  assert.match(html, /href=["']\/projects\/estee-lauder-plant["'][^>]*>Case Study<\/a>/i);
+  assert.match(html, /<link[^>]+rel=["']canonical["'][^>]+href=["']https:\/\/cinci360\.com\/?["']/i);
+  assert.match(html, /<script[^>]+type=["']application\/ld\+json["'][^>]*>/i);
+  assert.match(html, /href=["']\/projects\/estee-lauder-plant["']/i);
   assert.match(html, /href=["']\/answers["'][^>]*>FAQ<\/a>/i);
   assert.doesNotMatch(html, /Cinci360-Capability-Statement\.pdf|Capability statement/i);
+  assert.doesNotMatch(html, /<form\b|Selected work/i);
+  assert.match(html, /id=["']contact["']/i);
+  assert.match(html, /href=["']\/contact["']/i);
+  assert.match(html, /Mount Adams tour pending/i);
+  assert.match(html, /Aerial image placeholder/i);
+  assert.match(html, /Training demo unavailable/i);
+
+  const quote = await worker.fetch(
+    new Request("http://localhost/contact", { headers: { accept: "text/html" } }),
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+  assert.equal(quote.status, 200);
+  const quoteHtml = await quote.text();
+  assert.match(quoteHtml, /<form[^>]+action=["']https:\/\/formsubmit\.co\/aubrey@cinci360\.com["'][^>]+method=["']POST["']/i);
+  assert.match(quoteHtml, /https:\/\/cinci360\.com\/contact\?sent=1#contact/);
 });
 
 test("renders the Estée Lauder case study without Trek content", async () => {

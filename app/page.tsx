@@ -1,166 +1,259 @@
-"use client";
-
-import "./reviews.css";
-import "./brand.css";
-import "./site-updates.css";
-import "./contact-form.css";
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { HomepageProof } from "./homepage-proof";
+import QuoteConfirmation from "./quote-confirmation";
+import "./homepage.css";
 
-const services = [
-  ["01", "LiDAR surveying", "Accurate existing-condition surveys, point clouds, Matterport digital twins and site documentation—captured once and ready for every stakeholder.", "Reality capture · Matterport · E57", "/3d-laser-scanning-cincinnati"],
-  ["02", "Scan to engineering", "Existing-condition data organized for retrofit planning, equipment clearances and design coordination, with purpose-scoped CAD drawings and Revit models.", "Engineering-ready data · Scan-to-BIM · CAD / Revit", "/scan-to-bim-revit-cad"],
-  ["03", "Small-business IT", "Practical websites, Google Business Profile management and technology consulting from a team that has helped organizations make the web work since 2001.", "Websites · Google Maps · Workflows", "/it-services"],
-];
-const people = [
-  ["Aubrey", "Founder · Reality Capture", "/assets/team/aubrey.jpg"],
-  ["Steve", "Field Operations", "/assets/team/steve.jpg"],
-  ["Courtney", "Project Support", "/assets/team/courtney.jpg"],
-  ["Nolan", "Field Technician", "/assets/team/nolan.jpeg"],
-];
-const reviews = [
-  { quote: "Aubrey was amazing to work with. We loved our finished product! She created a virtual tour of The Bell Event Centre, which is extremely helpful for our guests and potential clients. Highly recommend!", name: "Alexis Brickner · Bell Event Centre" },
-  { quote: "Aubrey did a 360 tour of our shop and warehouse. She was thorough, professional and talented. We are very excited that we now have a virtual 3D tour for our customers!", name: "Baroque Violin Shop" },
-  { quote: "Aubrey is such a great person to work with—very helpful and great at answering questions about her process. I will recommend her service to my colleagues.", name: "Ron Biernat" },
-];
-const reviewPhotos = [
-  { src: "/assets/reviews/field-review-1.jpg", alt: "Cinci360 project team with a survey camera at an Estée Lauder facility", caption: "Project team · Cinci360", position: "center" },
-  { src: "/assets/reviews/field-review-2.jpg", alt: "Cinci360 technician operating a Matterport camera outside a Kia dealership", caption: "Retail capture · Cinci360", position: "center" },
-  { src: "/assets/reviews/field-review-dayton.jpg", alt: "Reality-capture survey of the Dayton Art Institute", caption: "Dayton Art Institute · Cinci360", position: "center" },
-  { src: "/assets/reviews/field-review-nippert.jpg", alt: "Reality-capture survey of Nippert Stadium in Cincinnati", caption: "Nippert Stadium · Cinci360", position: "center" },
-];
-const homeSchema = [
+const appUrl = "https://app.cinci360.com";
+const imagePath = "/images/building-intelligence";
+
+const layers = [
   {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://cinci360.com/#website",
-    url: "https://cinci360.com/",
-    name: "Cinci360",
-    publisher: { "@id": "https://cinci360.com/#organization" },
-    inLanguage: "en-US",
+    name: "Object Intelligence",
+    promise: "Know what’s inside.",
+    image: "hp-floral",
+    visual: "objects",
+    description: "Identify, locate and organize products, assets and equipment. Review scan detections and counts against site records.",
+    uses: ["Locate products or equipment", "Review captured object counts", "Create a searchable asset record"],
+  },
+  {
+    name: "Engineering Intelligence",
+    promise: "Know what fits.",
+    image: "service-bay",
+    visual: "geometry",
+    description: "Use measured geometry to evaluate clearances, layouts and potential changes.",
+    uses: ["Test layout and storage scenarios", "Review dimensions and clearances", "Support scan-to-BIM and planning"],
+  },
+  {
+    name: "Knowledge Intelligence",
+    promise: "Know what to do next.",
+    image: "aurora",
+    visual: "insights",
+    description: "Give teams and compatible AI agents spatial evidence they can use to answer practical questions.",
+    uses: ["Guide visitors and staff with connected assistants", "Review evidence for operational improvements", "Analyze visitor activity where tracking is enabled"],
+  },
+] as const;
+
+const deliverables = [
+  ["Recurring AI findings", "Orchid displays drew interest. Review whether the pricing signs were easy to find."],
+  ["Spatial analytics", "See where visitors went, paused and interacted when the experience collects those events."],
+  ["Recommendations", "Use the findings to prioritize changes to layout, merchandising or staffing."],
+] as const;
+
+const demos = [
+  {
+    title: "Ecommerce", site: "Hyde Park Floral", image: "hp-floral",
+    description: "Walk the flower shop in 3D and explore its interactive storefront.",
+    href: "https://posycutflowers.com/", action: "Visit the 3D shop",
+  },
+  {
+    title: "Geospatial Services / Field Survey", site: "Service Bay", image: "service-bay",
+    description: "Explore a captured vehicle service bay and its measured layout. Confirm critical dimensions in the field.",
+    href: `${appUrl}/walk/?b=kia-service-bay&w=walk-f1-v2`, action: "Open field survey",
+  },
+  {
+    title: "Insurance Documentation / Reports", site: "Cincinnati Junior Rowing Club", image: "cjrc",
+    description: "Review the boathouse’s building report and geometry for insurance discussions. Site verification and appraisal are separate steps.",
+    href: `${appUrl}/buildings/cjrc2026/walk-f1-v4/building_report`, action: "Read building report",
+  },
+  {
+    title: "Robotics Training", site: "Aurora Rec Center", image: "aurora",
+    description: "Explore a real layout that could inform robot navigation and simulation. Training assets and physics require validation.",
+    href: `${appUrl}/walk/?b=aurora-rec-center&w=walk-f1-v5`, action: "Open 3D preview",
+    status: "Training demo unavailable",
   },
 ];
-const logos = [
-  ["80acres.jpg", "80 Acres Farms"], ["84-51.jpg", "84.51°"], ["fc-cincinnati.png", "FC Cincinnati"],
-  ["aac.jpg", "AAC"], ["cartridge-brewing.jpg", "Cartridge Brewing"], ["change-up.png", "ChangeUp"],
-  ["cincinnati-observatory.jpg", "Cincinnati Observatory"], ["cjrc.jpg", "Cincinnati Junior Rowing Club"],
-  ["core-impact.png", "Core Impact"], ["dwell513.jpg", "Dwell513"], ["kroger.jpg", "Kroger"],
-  ["lithco-restoration.jpg", "Lithco Restoration"], ["livful.png", "LivFul"], ["pad.jpg", "PAD"],
-  ["ppl.png", "PPL"], ["vts.png", "VTS"], ["women-empowered.png", "Women Empowered"], ["1628.png", "1628"],
-];
-type LottieAnimation = {
-  destroy: () => void;
-  setSpeed: (speed: number) => void;
-  setDirection: (direction: 1 | -1) => void;
-  play: () => void;
-  addEventListener: (event: "complete", handler: () => void) => void;
-  removeEventListener: (event: "complete", handler: () => void) => void;
+
+const bridge = [
+  ["Real-world capture", "Photography and LiDAR"],
+  ["Digital twin", "Geometry, objects and visual evidence"],
+  ["Agent Bridge", "Read-only access through MCP"],
+  ["Compatible AI agents", "Search and interpret the evidence"],
+  ["Business decisions", "Review options and plan next steps"],
+] as const;
+
+const economics = [
+  ["Build retail faster", "Start with a capture of your store and its fixtures, then add a catalog and shopping features."],
+  ["Reduce development costs", "Reuse imagery and geometry across projects. Retain building evidence for replacement-cost estimates by qualified professionals."],
+  ["Simulate the real world", "Use captured layouts as a starting point for robotics, navigation or operations training. Physics and simulation readiness require validation."],
+  ["Bring spaces to life", "Develop interactive sales guides, historical characters, trainers or brand ambassadors. Celebrity likenesses require licensing and separate development."],
+  ["Preserve what exists", "Record physical assets and existing conditions before loss, renovation or replacement."],
+  ["Capture once. Reuse it.", "Carry the same digital environment into new applications as business needs evolve."],
+] as const;
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://cinci360.com/#website",
+  url: "https://cinci360.com/",
+  name: "Cinci360",
+  publisher: { "@id": "https://cinci360.com/#organization" },
+  inLanguage: "en-US",
 };
 
-function Lottie({ animationData, loop = true, speed = 1, pingPong = false }: { animationData: object; loop?: boolean; speed?: number; pingPong?: boolean }) {
-  const container = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    let animation: LottieAnimation | undefined;
-
-    let onComplete: (() => void) | undefined;
-
-    import("lottie-web/build/player/lottie_light").then(module => {
-      if (cancelled || !container.current) return;
-      const lottie = (module.default ?? module) as unknown as {
-        loadAnimation: (options: object) => LottieAnimation;
-      };
-      animation = lottie.loadAnimation({
-        container: container.current,
-        renderer: "svg",
-        loop: pingPong ? false : loop,
-        autoplay: true,
-        animationData,
-      });
-      animation.setSpeed(speed);
-      if (pingPong) {
-        let direction: 1 | -1 = 1;
-        onComplete = () => {
-          if (!animation) return;
-          direction = direction === 1 ? -1 : 1;
-          animation.setDirection(direction);
-          animation.play();
-        };
-        animation.addEventListener("complete", onComplete);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-      if (animation && onComplete) animation.removeEventListener("complete", onComplete);
-      animation?.destroy();
-    };
-  }, [animationData, loop, speed, pingPong]);
-
-  return <span ref={container} className="lottie-player" aria-hidden="true" />;
-}
-
-function makeBlack(animation: object) {
-  const copy = structuredClone(animation) as Record<string, unknown>;
-  const visit = (value: unknown) => {
-    if (!value || typeof value !== "object") return;
-    const node = value as Record<string, unknown>;
-    if ((node.ty === "st" || node.ty === "fl") && node.c && typeof node.c === "object") {
-      const color = node.c as Record<string, unknown>;
-      color.a = 0;
-      color.k = [0, 0, 0, 1];
-    }
-    Object.values(node).forEach(visit);
-  };
-  visit(copy);
-  return copy;
-}
-
 export default function Home() {
-  const [skyscraper, setSkyscraper] = useState<object>();
-  const [messageSent, setMessageSent] = useState(false);
-  const servicesRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    setMessageSent(new URLSearchParams(window.location.search).get("sent") === "1");
+  return (
+    <main className="bi-home" id="main-content" tabIndex={-1}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }} />
+      <section id="top" className="bi-hero bi-dark" aria-labelledby="bi-title">
+        <div className="bi-wrap bi-hero-layout">
+          <div className="bi-hero-copy">
+            <p className="bi-kicker">Cinci360 platform</p>
+            <h1 id="bi-title">Building<br className="bi-desktop-break" /> Intelligence</h1>
+            <p className="bi-tagline">Capture reality. Unlock intelligence. Build beyond it.</p>
+            <p>Immersive 3D environments and spatial tools help you understand, operate and improve real places. Powered by Cinci360’s reality capture, LiDAR surveying and scan-to-engineering services.</p>
+            <div className="bi-actions">
+              <span className="bi-button bi-unavailable"><span aria-hidden="true">◷</span> Mount Adams tour pending</span>
+              <a className="bi-button bi-outline" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <figure className="bi-hero-placeholder">
+            <div className="bi-map" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
+            <figcaption>
+              <span>Mount Adams · Cincinnati, Ohio</span>
+              <strong>Aerial image placeholder</strong>
+              <small>Planned guided experience with Nicholas Longworth</small>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-    const section = servicesRef.current;
-    if (!section || skyscraper) return;
+      <section id="platform" className="bi-band bi-dark bi-platform" aria-labelledby="bi-platform-title">
+        <div className="bi-wrap">
+          <div className="bi-heading bi-centered">
+            <p className="bi-kicker">The Cinci360 platform</p>
+            <h2 id="bi-platform-title">One capture. A living digital environment.</h2>
+            <p>A navigable, photorealistic view of a real place, with measured geometry and object data where available.</p>
+          </div>
+          <div className="bi-layer-grid">
+            {layers.map((layer) => (
+              <article className="bi-layer" key={layer.name}>
+                <div className={`bi-layer-image bi-layer-${layer.visual}`}>
+                  <Image src={`${imagePath}/${layer.image}.webp`} alt="" fill sizes="(max-width: 720px) 36vw, 170px" />
+                  <span aria-hidden="true" />
+                </div>
+                <div className="bi-layer-copy">
+                  <h3>{layer.name}</h3>
+                  <p><strong>{layer.promise}</strong></p>
+                  <p>{layer.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="bi-platform-link"><a href={`${appUrl}/`}>Open Building Intelligence <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </section>
 
-    const loadAnimation = () => {
-      fetch("/assets/lottie/skyscraper-construction-timelapse.json")
-        .then(r => r.json())
-        .then(data => typeof data === "string" ? JSON.parse(data) : data)
-        .then(s => setSkyscraper(makeBlack(s)))
-        .catch(() => {});
-    };
+      <section id="services" className="bi-band bi-light bi-value" aria-labelledby="bi-value-title">
+        <div className="bi-wrap">
+          <h2 className="bi-rule-heading" id="bi-value-title">How Building Intelligence creates value</h2>
+          <div className="bi-three">
+            {layers.map((layer) => (
+              <article className="bi-paper-card" key={layer.name}>
+                <h3>{layer.name}</h3>
+                <ul className="bi-checklist">
+                  {layer.uses.map((use) => <li key={use}>{use}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <h2 className="bi-rule-heading bi-owner-title" id="bi-owners">What owners get</h2>
+          <p className="bi-context">Illustrative deliverables. Findings, reporting cadence and analytics depend on the project scope, available evidence and validated tracking.</p>
+          <div className="bi-three">
+            {deliverables.map(([title, example]) => (
+              <article className="bi-paper-card" key={title}><h3>{title}</h3><p>{example}</p></article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-    if (typeof window.IntersectionObserver !== "function") {
-      window.setTimeout(loadAnimation, 1200);
-      return;
-    }
+      <section id="demos" className="bi-band bi-light bi-demos" aria-labelledby="bi-demos-title">
+        <div className="bi-wrap">
+          <div className="bi-heading bi-split-heading">
+            <div><p className="bi-kicker">Experience Building Intelligence</p><h2 id="bi-demos-title">Interactive demonstrations</h2></div>
+            <p>Explore four real captures and see how the same spatial foundation supports different kinds of work.</p>
+          </div>
+          <div className="bi-demo-grid">
+            {demos.map((demo) => (
+              <article className="bi-demo" key={demo.title}>
+                <Image src={`${imagePath}/${demo.image}.webp`} alt="" width={720} height={440} sizes="(max-width: 540px) 96vw, (max-width: 1000px) 46vw, 24vw" />
+                <div className="bi-demo-copy">
+                  <p className="bi-kicker">{demo.site}</p>
+                  <h3>{demo.title}</h3>
+                  <p>{demo.description}</p>
+                  {demo.status && <p className="bi-demo-status">{demo.status}</p>}
+                  <a className="bi-button bi-ink-button" href={demo.href} aria-label={`${demo.action} — ${demo.site}`}>{demo.action} <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        window.setTimeout(loadAnimation, 250);
-      }
-    }, { rootMargin: "250px 0px" });
+      <section id="spatial-data" className="bi-band bi-dark bi-data" aria-labelledby="bi-data-title">
+        <div className="bi-wrap bi-data-layout">
+          <div className="bi-orb" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+          <div className="bi-heading">
+            <p className="bi-kicker">The richness of spatial data</p>
+            <h2 id="bi-data-title">A whole world beneath the surface.</h2>
+            <p>Like a galaxy inside a marble, a digital twin gives you a single view into layers of imagery, geometry, depth, objects and spatial relationships.</p>
+            <p className="bi-data-amount"><strong>100M×</strong><span>illustrative data volume</span></p>
+            <p>Compare a <b>1 TB spatial dataset</b> with a <b>10 KB email</b> in decimal units. The ratio compares file sizes only. The usable knowledge depends on how the capture is processed and validated.</p>
+          </div>
+        </div>
+      </section>
 
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, [skyscraper]);
-  return <main>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }} />
-    <section id="top" className="home-workflow-poster" aria-label="Cinci360 surveying and technology workflow"><picture><source media="(max-width: 560px)" srcSet="/images/workflows/cinci360-tenure-hero-mobile.webp"/><img src="/images/workflows/cinci360-tenure-hero.webp" alt="A Cinci360 field technician scans a building that becomes a precise digital model and connected business workflow" width="1821" height="864" fetchPriority="high"/></picture><div><span><b>01</b> Capture reality</span><span><b>02</b> Model the building</span><span><b>03</b> Connect the workflow</span><span><b>04</b> Build what’s next</span></div></section>
-    <section className="hero hero-text-only"><div className="hero-copy"><p className="eyebrow">Woman-owned business · Cincinnati-based · Surveying since 2017 · Technology work since 2001</p><h1>We make the<br/><em>built world</em><br/>work smarter.</h1><p className="hero-intro">National reality capture, LiDAR surveying, scan to engineering and practical digital operations—delivered by field technicians based in Miami, New York, Cincinnati and Denver.</p><div className="hero-actions"><a className="button button-gold" href="#contact">Request a survey quote</a><a className="text-link" href="#projects">Explore recent work ↓</a></div></div><div className="hero-index">Measure · Model · Automate · Grow</div></section>
-    <section className="intro-band"><p>One field visit.</p><h2>A precise digital foundation for every decision that follows.</h2><a href="/projects/estee-lauder-plant">Read the Estée Lauder case study <span>→</span></a></section>
-    <section id="services" ref={servicesRef} className="section services"><div className="section-heading"><p className="eyebrow">What we do</p><h2>From real space<br/>to useful data.</h2><p>Clear deliverables, responsive communication and enough experience to know what your next team will need.</p>{skyscraper&&<div className="service-lottie"><Lottie animationData={skyscraper} pingPong/></div>}</div><div>{services.map(s=><article className="service-card" key={s[0]}><span>{s[0]}</span><div><h3>{s[1]}</h3><p>{s[2]}</p><a className="service-keyword-link" href={s[4]} aria-label={`Explore ${s[1]} services`}>{s[3]} <span>↗</span></a></div><b>↗</b></article>)}</div></section>
-    <section id="projects" className="section projects"><div className="project-heading"><div><p className="eyebrow">Selected work</p><h2>Step inside<br/>the work.</h2></div><p>Explore two recent digital twins captured and delivered by Cinci360.</p></div><div className="matterport-gallery"><article className="matterport-feature"><div className="matterport-frame"><iframe src="https://my.matterport.com/show/?m=RRUh81GAFtt&amp;play=1&amp;qs=1" title="Bell Event Centre Matterport digital twin" allow="autoplay; fullscreen; web-share; xr-spatial-tracking" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen/></div><div className="matterport-caption"><span>Live Matterport tour · Cincinnati, Ohio</span><h3>Bell Event Centre</h3><p>Explore two floors and more than 18,000 square feet of this historic Cincinnati landmark in an immersive digital twin.</p></div></article><article className="matterport-feature"><div className="matterport-frame"><iframe src="https://my.matterport.com/show/?m=sYHchc6aLZh&amp;play=1&amp;qs=1" title="Ohio University Stocker Center Matterport digital twin" allow="autoplay; fullscreen; web-share; xr-spatial-tracking" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen/></div><div className="matterport-caption"><span>Live Matterport tour · Athens, Ohio</span><h3>Ohio University Stocker Center</h3><p>Explore an existing-conditions capture created for the Stocker Center at Ohio University, supporting a Revit model for renovation planning.</p></div></article></div></section>
-    <section id="field-videos" className="section" aria-labelledby="field-videos-heading" style={{maxWidth: "1200px", margin: "0 auto"}}><div className="section-heading"><p className="eyebrow">From the Field · Video</p><h2 id="field-videos-heading">See what building data can reveal.</h2><p>Explore practical ideas in reality capture, digital twins and building intelligence, then see how Cinci360 can help with your next project.</p></div><div style={{display:"flex",flexWrap:"wrap",gap:"2rem",alignItems:"center"}}><div style={{flex:"0 1 330px",width:"100%",maxWidth:"330px",aspectRatio:"9 / 16",background:"#111",borderRadius:"14px",overflow:"hidden"}}><iframe title="Cinci360 featured YouTube Short about building intelligence" src="https://www.youtube-nocookie.com/embed/iBXu5pB-O0o" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{border:0,width:"100%",height:"100%"}} /></div><div style={{flex:"1 1 250px"}}><h3>Building intelligence, explained.</h3><p>Watch our latest featured video and discover how 3D capture helps document existing conditions and support better building decisions.</p><p><a className="button button-gold" href="https://www.youtube.com/@cinci360" target="_blank" rel="noopener noreferrer">Explore the Cinci360 YouTube channel ↗</a></p><p><a className="text-link" href="#contact">Discuss your building project ↗</a></p></div></div></section>
-    <section className="clients"><p className="eyebrow">Trusted across Cincinnati and beyond</p><div className="logo-window"><div className="logo-track">{[...logos,...logos].map(([file,name],i)=><div className="logo-item" key={`${file}-${i}`}><img src={`/assets/logos/${file}`} alt={name} decoding="async"/></div>)}</div></div></section>
-    <section id="team" className="section team"><div className="team-copy"><p className="eyebrow">Better field coverage than Roy Kent</p><h2>National reach.<br/>Field-proven expertise.</h2><p>With technicians based in Miami, New York, Cincinnati and Denver, our team supports multi-site and one-off projects nationwide using consistent capture standards across architecture, construction, insurance and manufacturing.</p></div><div className="team-grid">{people.map(p=><article key={p[0]}><div className="portrait">{p[2]?<Image src={p[2]} alt={p[0]} fill sizes="300px"/>:<span>SB</span>}</div><h3>{p[0]}</h3><p>{p[1]}</p></article>)}</div></section>
-    <section id="reviews" className="reviews"><div className="reviews-heading"><div><p className="eyebrow">Five stars on Google</p><h2>5.0 · Google reviews</h2><p>Customer stories and field photos from Cinci360.</p></div><a className="google-reviews-link" href="https://www.google.com/maps/place/Cinci360+3D+Laser+Survey+%26+Blueprint+Provider" target="_blank" rel="noreferrer">Read the reviews on Google ↗</a></div><div className="review-track" aria-label="Google reviews and Cinci360 field photos">{reviewPhotos.map((photo,index)=><Fragment key={photo.src}><figure className="review-photo"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 82vw, 350px" style={{objectPosition: photo.position}}/><figcaption>{photo.caption}</figcaption></figure>{reviews[index]&&<article className="review-card"><span className="review-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{reviews[index].quote}”</blockquote><div className="review-meta"><p>{reviews[index].name}</p><a href="https://www.google.com/maps/place/Cinci360+3D+Laser+Survey+%26+Blueprint+Provider" target="_blank" rel="noreferrer">Verified on Google ↗</a></div></article>}</Fragment>)}</div><p className="review-hint">Scroll to see more →</p></section>
-    <section id="contact" className="contact"><div><p className="eyebrow">Let’s capture what’s next</p><h2>Get a quote<br/>for your building.</h2><p>Tell Aubrey where the building is, roughly how large it is and what your team needs. An address is enough to start; plans are optional.</p><a href="mailto:aubrey@cinci360.com">aubrey@cinci360.com ↗</a><br/><a href="tel:+15138007366">Call 513-800-7366 ↗</a></div>{messageSent?<div className="contact-confirmation" role="status"><p className="eyebrow">Message sent</p><h3>Thanks—we’ll be in touch.</h3><p>Your project details are on their way to Aubrey. For plans or attachments, email <a href="mailto:aubrey@cinci360.com">aubrey@cinci360.com</a>.</p></div>:<form action="https://formsubmit.co/aubrey@cinci360.com" method="POST"><input type="hidden" name="_subject" value="New Cinci360 project inquiry"/><input type="hidden" name="_template" value="table"/><input type="hidden" name="_next" value="https://cinci360.com/?sent=1#contact"/><input type="text" name="_honey" className="form-honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true"/><label>Your name<input name="name" required autoComplete="name" placeholder="Jane Smith"/></label><label>Email address<input name="email" type="email" required autoComplete="email" placeholder="jane@company.com"/></label><label>Company <span>Optional</span><input name="company" autoComplete="organization" placeholder="Organization"/></label><label>Tell us about the project<textarea name="project" required placeholder="Building type, location, approximate size and deliverables…"/></label><button type="submit" className="button button-gold">Request my survey quote ↗</button><small>Your details will be emailed securely to Aubrey.</small></form>}</section>
-  </main>;
+      <section id="agent-bridge" className="bi-band bi-light bi-bridge" aria-labelledby="bi-bridge-title">
+        <div className="bi-wrap">
+          <div className="bi-heading">
+            <p className="bi-kicker">Cinci360 Agent Bridge · Powered by MCP</p>
+            <h2 id="bi-bridge-title">Turn spatial knowledge into actionable business decisions.</h2>
+            <p>The Model Context Protocol (MCP) gives compatible AI agents a standard way to ask questions about approved captures and retrieve the spatial evidence behind their answers.</p>
+          </div>
+          <ol className="bi-bridge-flow" aria-label="From real-world capture to business decisions">
+            {bridge.map(([title, detail]) => (
+              <li key={title}><strong>{title}</strong><span>{detail}</span></li>
+            ))}
+          </ol>
+          <div className="bi-three bi-bridge-tools">
+            <article className="bi-paper-card"><h3>Find evidence</h3><p>Search rooms or photographed objects and retrieve supporting photos and locations where available.</p></article>
+            <article className="bi-paper-card"><h3>Check geometry</h3><p>Query floor areas, openings or distances where source data permits. Review the capture’s accuracy status and validate critical measurements on site.</p></article>
+            <article className="bi-paper-card"><h3>Review options</h3><p>For example, compare equipment layouts using available geometry. The project team validates assumptions, clearances and decisions.</p></article>
+          </div>
+          <p className="bi-context bi-bridge-link"><a href={`${appUrl}/connector/`}>See how to connect an AI agent <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </section>
+
+      <section id="economics" className="bi-band bi-dark bi-economics" aria-labelledby="bi-economics-title">
+        <div className="bi-wrap">
+          <div className="bi-heading">
+            <p className="bi-kicker">The economics of Building Intelligence</p>
+            <h2 id="bi-economics-title">Why rebuild a world that already exists?</h2>
+            <p>One real-world capture can support a storefront, engineering work, insurance documentation, simulation and AI-enabled experiences. The time and cost savings depend on what your project can reuse.</p>
+          </div>
+          <div className="bi-three bi-economics-grid">
+            {economics.map(([title, copy]) => (
+              <article key={title}><h3>{title}</h3><p>{copy}</p></article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HomepageProof />
+
+      <section id="contact" className="bi-dark bi-contact" aria-labelledby="bi-contact-title">
+        <div className="bi-wrap bi-contact-layout">
+          <div>
+            <h2 id="bi-contact-title">Let’s capture what’s next.</h2>
+            <p>Tell us about your building, location and project goals.</p>
+            <QuoteConfirmation />
+          </div>
+          <div className="bi-actions">
+            <a className="bi-button bi-gold-button" href="/contact">Request a quote <span aria-hidden="true">↗</span></a>
+            <a className="bi-button bi-outline" href="tel:+15138007366">Call 513-800-7366</a>
+          </div>
+        </div>
+      </section>
+      <p className="bi-brand-line">Real spaces. Rich data. Actionable intelligence.</p>
+    </main>
+  );
 }

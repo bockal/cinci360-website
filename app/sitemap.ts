@@ -6,9 +6,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://cinci360.com/",
-      lastModified: new Date("2026-09-26"),
+      lastModified: new Date("2026-12-03"),
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: "https://cinci360.com/contact",
+      changeFrequency: "yearly",
+      priority: 0.7,
     },
     {
       url: "https://cinci360.com/3d-laser-scanning-cincinnati",

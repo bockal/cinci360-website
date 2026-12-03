@@ -27,6 +27,7 @@ function cleanLabel(value: string | null | undefined) {
 
 function routeType(pathname: string) {
   if (pathname === "/") return "home";
+  if (pathname.replace(/\/$/, "") === "/contact") return "contact";
   if (pathname === "/answers") return "faq";
   if (pathname.startsWith("/projects/")) return "case_study";
   if (pathname === "/it-services") return "it_services";
@@ -62,7 +63,7 @@ function classifyLink(anchor: HTMLAnchorElement): TrackedEvent | null {
   if (/my\.matterport\.com|discover\.matterport\.com/i.test(href)) return ["virtual_tour_click", shared];
   if (/google\.com\/maps/i.test(href)) return ["review_profile_click", shared];
   if (/\.(pdf|dwg|dxf|rvt|ifc|e57|zip)(?:[?#]|$)/i.test(href)) return ["file_download", { ...shared, file_extension: href.split(".").pop()?.split(/[?#]/)[0]?.toLowerCase() }];
-  if (href === "#contact" || href.endsWith("/#contact")) return ["contact_cta_click", { ...shared, cta_destination: "project_inquiry" }];
+  if (href === "#contact" || href.endsWith("/#contact") || /^\/contact\/?(?:[?#]|$)/.test(href)) return ["contact_cta_click", { ...shared, cta_destination: "project_inquiry" }];
   if (/^\/(3d-laser-scanning|scan-to-bim|floor-plans|due-diligence|it-services)/.test(href)) return ["service_interest", { ...shared, service_path: href }];
   if (/^\/projects\//.test(href)) return ["case_study_click", { ...shared, project_path: href }];
   if (/^https?:\/\//.test(href) && !/^(https?:\/\/)?(www\.)?cinci360\.com/i.test(href)) return ["outbound_click", shared];
@@ -80,6 +81,7 @@ export function AnalyticsEvents() {
     const reachedDepths = new Set<number>();
     const cleanupTimers: number[] = [];
     const contactForm = document.querySelector<HTMLFormElement>("#contact form");
+    const formSection = contactForm?.parentElement;
     const params = new URLSearchParams(window.location.search);
 
     rememberAcquisition(params);
@@ -176,7 +178,7 @@ export function AnalyticsEvents() {
           const sectionId = element.id || "contact_form";
           if (!observedSections.has(sectionId)) {
             observedSections.add(sectionId);
-            trackEvent(sectionId === "contact" ? "lead_form_view" : "section_view", { section_id: sectionId });
+            trackEvent(element === formSection ? "lead_form_view" : "section_view", { section_id: sectionId });
           }
         }
         visibilityObserver.unobserve(element);
