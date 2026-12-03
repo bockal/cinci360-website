@@ -63,8 +63,6 @@
 .bi-outline { border-color: var(--bi-gold); color: var(--bi-paper); }
 .bi-outline:hover { background: #312a20; }
 .bi-unavailable { background: #2b261e; border-color: #76684f; color: #e8dbc4; }
-.bi-gold-button { background: var(--bi-gold); color: var(--bi-ink); }
-.bi-gold-button:hover { background: #e7d6b8; }
 .bi-hero-placeholder {
   position: relative;
   display: flex;
@@ -179,11 +177,6 @@
 .bi-client-grid li { display: grid; place-items: center; width: 100%; height: 52px; padding: .3rem .5rem; }
 .bi-client-grid img { max-width: 100%; max-height: 100%; height: 42px; object-fit: contain; }
 .bi-home .review-card .review-meta p { color: #4d473d; }
-.bi-contact { border-top: 1px solid #675638; padding-block: clamp(2rem, 5vw, 4rem); }
-.bi-contact-layout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
-.bi-contact-layout p { margin-top: .6rem; }
-.bi-contact-layout .bi-actions { margin-top: 0; }
-.bi-brand-line { padding: 1.4rem 1.5rem; border-top: 1px solid #675638; background: #181612; color: var(--bi-gold); font: italic 600 clamp(1.05rem, 2vw, 1.6rem)/1.4 Georgia, serif; text-align: center; }
 
 @media (max-width: 1120px) {
   .bi-layer { grid-template-columns: 1fr; }

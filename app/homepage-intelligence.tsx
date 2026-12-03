@@ -138,13 +138,15 @@ export default function HomepageIntelligence() {
               <p id="bi-mcp-link-note" className="bi-mcp-note">Use the server URL in a compatible MCP client.</p>
             </div>
             <ol className="bi-bridge-flow" aria-label="From real-world capture to AI agents">
-              <li className="bi-bridge-stage">
-                <strong>Real-world capture</strong>
-                <Image src={`${assetPath}/lidar-scanner.webp`} alt="" width={400} height={400} sizes="170px" />
-              </li>
-              <li className="bi-bridge-stage">
-                <strong>Digital twin</strong>
-                <TwinStack />
+              <li className="bi-bridge-stage bi-capture-stage">
+                <strong>Real-world capture <span aria-hidden="true">→</span> Digital twin</strong>
+                <Image
+                  src={`${assetPath}/capture-to-digital-twin.webp`}
+                  alt="Illustration of a Cinci360 technician using a laser scanner as a floor plan overlays the workspace."
+                  width={580}
+                  height={280}
+                  sizes="(max-width: 520px) 93vw, (max-width: 825px) 55vw, 360px"
+                />
               </li>
               <li className="bi-bridge-crossing">
                 <strong>The Agent Bridge <span>(MCP)</span></strong>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import AnimatedBrand from "./animated-brand";
+import QuoteConfirmation from "./quote-confirmation";
 import "./site-chrome.css";
 import "./homepage-chrome.css";
 
@@ -36,7 +37,7 @@ function HeaderContact({ mobile = false, home = false, onClick }: { mobile?: boo
   return <div className={mobile ? "header-contact header-contact-mobile" : "header-contact"}>
     {home
       ? <a className="global-header-cta" href="/contact" onClick={onClick}>Request a quote</a>
-      : <Link className="global-header-cta" href="/#contact" onClick={onClick}>Start a project</Link>}
+      : <a className="global-header-cta" href="/contact" onClick={onClick}>Start a project</a>}
     <a className="header-whatsapp" href="https://wa.me/qr/YPZUSO4MFOSQO1?s=r" target="_blank" rel="noopener noreferrer" aria-label="Chat with Cinci360 on WhatsApp" onClick={onClick}>
       <img src="/images/whatsapp-qr.svg" width="64" height="64" alt="Cinci360 WhatsApp QR code"/>
     </a>
@@ -93,7 +94,9 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  return <footer className="global-footer compact-footer">
+  const home = usePathname() === "/";
+  return <footer id={home ? "contact" : undefined} className="global-footer compact-footer">
+    {home && <QuoteConfirmation />}
     <div className="compact-footer-main">
       <div>
         <strong>Cinci360 · Women-owned</strong>
@@ -103,7 +106,7 @@ export function SiteFooter() {
         <Link href="/scan-to-bim-revit-cad">Scan to Engineering</Link>
         <Link href="/due-diligence">Due Diligence</Link>
         <a href="https://app.cinci360.com/">Building Intelligence</a>
-        <Link className="footer-project-cta" href="/#contact">Request a Survey</Link>
+        <a className="footer-project-cta" href="/contact">Request a Survey</a>
       </nav>
       <nav className="compact-footer-social" aria-label="Social links">
         {socialLinks.map(([label,href,icon])=><a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`Cinci360 on ${label}`} title={label}><SocialIcon icon={icon}/></a>)}

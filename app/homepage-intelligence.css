@@ -74,7 +74,7 @@
 .bi-bridge-links { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
 .bi-bridge-links a:not(.bi-button) { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .bi-mcp-note, .bi-bridge-note { margin-top: .55rem; color: #574d3b; font-size: .875rem; }
-.bi-bridge-flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.34fr) minmax(0, 1fr); gap: 1rem; }
+.bi-bridge-flow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.34fr) minmax(0, 1fr); gap: 1rem; }
 .bi-bridge-flow li { position: relative; text-align: center; min-width: 0; }
 .bi-bridge-flow li:not(:last-child)::after { position: absolute; top: 50%; left: 100%; width: 1rem; content: "→"; color: #74531d; transform: translateY(-50%); font-weight: 800; }
 .bi-bridge-stage {
@@ -91,8 +91,11 @@
   color: #f7f5f0;
 }
 .bi-bridge-stage strong, .bi-bridge-crossing strong { line-height: 1.16; }
-.bi-bridge-stage img:not(.bi-twin-photo img) { max-height: 124px; width: 100%; object-fit: contain; mix-blend-mode: lighten; }
-.bi-bridge-stage .bi-twin-stack { margin-block: auto .3rem; }
+.bi-bridge-stage > img { max-height: 124px; width: 100%; object-fit: contain; mix-blend-mode: lighten; }
+.bi-capture-stage { padding: 0; overflow: visible; }
+.bi-capture-stage strong { padding: .6rem .4rem .3rem; }
+.bi-capture-stage strong span { color: var(--bi-gold); }
+.bi-capture-stage > img { max-height: none; height: auto; border-radius: 0 0 11px 11px; mix-blend-mode: normal; }
 .bi-bridge-crossing { display: grid; align-content: center; gap: .35rem; padding-block: .3rem; }
 .bi-bridge-crossing strong span { display: block; font-size: .875rem; }
 .bi-bridge-crossing > span { color: #6f501c; font-size: .8rem; font-weight: 700; }
@@ -143,7 +146,6 @@
   .bi-data-amount strong { font-size: clamp(1.5rem, 4.5vw, 2.35rem); }
   .bi-bridge-layout, .bi-economics-layout { grid-template-columns: minmax(0, 1fr); }
   .bi-bridge-stage { min-height: 125px; }
-  .bi-bridge-stage .bi-twin-stack { max-width: 125px; }
   .bi-economics-copy { padding-right: 0; border-right: 0; }
   .bi-benefits { grid-template-columns: 1fr; }
   .bi-benefits ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -156,8 +158,8 @@
   .bi-data-twin { grid-template-columns: minmax(72px, .75fr) minmax(0, 1.25fr); }
   .bi-bridge-flow { grid-template-columns: minmax(0, 1fr); gap: .95rem; }
   .bi-bridge-flow li:not(:last-child)::after { top: 100%; left: 0; width: 100%; content: "↓"; transform: none; line-height: .95rem; }
-  .bi-bridge-stage { flex-direction: row; justify-content: space-between; min-height: 0; padding: .5rem 1rem; text-align: left !important; }
-  .bi-bridge-stage > img, .bi-bridge-stage .bi-twin-stack { width: 100px !important; height: 78px; margin: 0; }
+  .bi-bridge-stage:not(.bi-capture-stage) { flex-direction: row; justify-content: space-between; min-height: 0; padding: .5rem 1rem; text-align: left; }
+  .bi-bridge-stage:not(.bi-capture-stage) > img { width: 100px; height: 78px; }
   .bi-bridge-crossing { justify-items: center; }
   .bi-bridge-art { max-width: 138px; }
   .bi-mcp-tools ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }

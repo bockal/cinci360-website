@@ -1,7 +1,6 @@
 import Image from "next/image";
 import HomepageIntelligence from "./homepage-intelligence";
 import { HomepageProof } from "./homepage-proof";
-import QuoteConfirmation from "./quote-confirmation";
 import "./homepage.css";
 
 const appUrl = "https://app.cinci360.com";
@@ -176,21 +175,6 @@ export default function Home() {
       <HomepageIntelligence />
 
       <HomepageProof />
-
-      <section id="contact" className="bi-dark bi-contact" aria-labelledby="bi-contact-title">
-        <div className="bi-wrap bi-contact-layout">
-          <div>
-            <h2 id="bi-contact-title">Let’s capture what’s next.</h2>
-            <p>Tell us about your building, location and project goals.</p>
-            <QuoteConfirmation />
-          </div>
-          <div className="bi-actions">
-            <a className="bi-button bi-gold-button" href="/contact">Request a quote <span aria-hidden="true">↗</span></a>
-            <a className="bi-button bi-outline" href="tel:+15138007366">Call 513-800-7366</a>
-          </div>
-        </div>
-      </section>
-      <p className="bi-brand-line">Real spaces. Rich data. Actionable intelligence.</p>
     </main>
   );
 }
