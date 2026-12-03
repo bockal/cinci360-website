@@ -71,7 +71,12 @@
 .bi-home .bi-bridge { background: #f7f4eb; }
 .bi-bridge-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, .95fr); gap: clamp(1rem, 2.2vw, 2rem); align-items: center; }
 .bi-bridge-tagline { color: #6f501c; font-weight: 750; font-style: italic; font-size: clamp(1.1rem, 1.75vw, 1.45rem); line-height: 1.24; margin-bottom: .55rem; }
-.bi-bridge-link { margin-top: .85rem; }
+.bi-bridge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .85rem; }
+.bi-copy-button { border-color: #8e7142; color: #50380f; background: transparent; cursor: pointer; }
+.bi-copy-button:hover { background: #eae0ca; }
+.bi-copy-button:focus-visible { outline: 3px solid #50380f; outline-offset: 3px; }
+.bi-copy-feedback:not(:empty) { flex-basis: 100%; color: #50380f; font-size: .875rem; }
+.bi-copy-feedback:empty { position: absolute; }
 .bi-mcp-note, .bi-bridge-note { margin-top: .55rem; color: #574d3b; font-size: .875rem; }
 .bi-mcp-note code { display: block; color: #50380f; overflow-wrap: anywhere; }
 .bi-bridge-flow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.34fr) minmax(0, 1fr); gap: 1rem; }

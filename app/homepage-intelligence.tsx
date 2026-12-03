@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CopyMcpUrl from "./copy-mcp-url";
 import "./homepage-intelligence.css";
 
 const assetPath = "/images/building-intelligence";
@@ -131,9 +132,12 @@ export default function HomepageIntelligence() {
               <h2 id="bi-bridge-title">The Cinci360 Agent Bridge</h2>
               <p className="bi-bridge-tagline">Turn spatial knowledge into actionable business decisions.</p>
               <p>Compatible AI agents can use the Model Context Protocol (MCP) to search approved captures, check measurements and navigate to evidence. The server provides read-only access.</p>
-              <a className="bi-button bi-ink-button bi-bridge-link" href={setupUrl}>
-                MCP setup guide <span aria-hidden="true">↗</span>
-              </a>
+              <div className="bi-bridge-actions">
+                <a className="bi-button bi-ink-button" href={setupUrl}>
+                  MCP setup guide <span aria-hidden="true">↗</span>
+                </a>
+                <CopyMcpUrl url={serverUrl} />
+              </div>
               <p className="bi-mcp-note">Server URL for MCP clients <code>{serverUrl}</code></p>
             </div>
             <ol className="bi-bridge-flow" aria-label="From real-world capture to AI agents">

@@ -58,7 +58,7 @@ export function SiteHeader() {
     menuButton.current?.focus();
   }}>
     {home && <a className="bi-skip" href="#main-content">Skip to content</a>}
-    <div className="header-brand"><AnimatedBrand/>{home && <span className="bi-brand-label">Building Intelligence</span>}</div>
+    <div className="header-brand"><AnimatedBrand/>{home && <a className="bi-brand-label" href="https://app.cinci360.com/">Building Intelligence</a>}</div>
     <button ref={menuButton} className={open?"global-menu-button open":"global-menu-button"} aria-label="Toggle site navigation" aria-expanded={open} aria-controls="site-primary-nav" onClick={() => open ? closeNav() : setOpen(true)}><span/><span/></button>
     <nav id="site-primary-nav" className={open?"global-nav open":"global-nav"} aria-label="Primary navigation">
       {primaryNav.map(([label, href]) => (

@@ -64,7 +64,7 @@
 .bi-outline { border-color: var(--bi-gold); color: var(--bi-paper); }
 .bi-outline:hover { background: #312a20; }
 .bi-unavailable { background: #2b261e; border-color: #76684f; color: #e8dbc4; }
-.bi-hero-art { position: absolute; inset: 0; z-index: -1; }
+.bi-hero-art { position: absolute; inset: 0; z-index: -1; display: block; }
 .bi-hero-art > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; }
 .bi-hero-art::after {
   position: absolute;
@@ -74,22 +74,6 @@
     radial-gradient(ellipse 63% 66% at 13% 20%, #100e0cef 3%, #100e0ce3 39%, #100e0c99 70%, transparent 100%),
     linear-gradient(180deg, #100e0c33, transparent 65%, #100e0c47);
 }
-.bi-hero-art figcaption {
-  position: absolute;
-  z-index: 1;
-  right: max(1.5rem, calc((100% - 1320px) / 2));
-  bottom: 1.25rem;
-  display: grid;
-  max-width: 29rem;
-  gap: .25rem;
-  padding: .7rem 1rem;
-  border: 1px solid #cfb99180;
-  border-radius: 6px;
-  background: #181612f2;
-}
-.bi-hero-art figcaption span { color: var(--bi-gold); font-size: .875rem; font-weight: 700; }
-.bi-hero-art figcaption strong { line-height: 1.4; }
-.bi-hero-art figcaption small { font-size: .875rem; color: #ddd2bf; }
 
 .bi-platform { background: var(--bi-dark); padding-block: clamp(2.5rem, 5vw, 4rem); }
 .bi-layer-grid, .bi-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -166,18 +150,14 @@
 @media (max-width: 760px) {
   .bi-wrap { width: min(100% - 2rem, 1320px); }
   .bi-split-heading { grid-template-columns: minmax(0, 1fr); }
-  .bi-hero-layout { min-height: 0; padding-block: 2.15rem 1.5rem; }
+  .bi-hero-layout {
+    min-height: calc(100svh - 68px);
+    padding-block: clamp(1.4rem, 4svh, 2.35rem) clamp(8rem, 28svh, 16rem);
+  }
   .bi-hero-copy h1 { font-size: clamp(2.7rem, 10vw, 5rem); }
-  .bi-hero-art { position: relative; z-index: auto; }
-  .bi-hero-art > img { height: auto; }
-  .bi-hero-art::after { content: none; }
-  .bi-hero-art figcaption {
-    position: static;
-    max-width: none;
-    padding: .75rem 1rem;
-    border: 0;
-    border-top: 1px solid #615440;
-    border-radius: 0;
+  .bi-hero-art > img { object-position: 12% center; }
+  .bi-hero-art::after {
+    background: linear-gradient(180deg, #100e0cef 0%, #100e0ce0 26%, #100e0c9c 51%, #100e0c19 73%, transparent 100%);
   }
   .bi-layer-grid, .bi-three { grid-template-columns: minmax(0, 1fr); }
   .bi-layer { grid-template-columns: 36% 1fr; }

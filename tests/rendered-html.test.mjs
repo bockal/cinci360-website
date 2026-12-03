@@ -41,7 +41,9 @@ test("renders production SEO metadata", async () => {
   assert.match(html, /href=["']\/contact["']/i);
   assert.match(html, /Mount Adams tour pending/i);
   assert.match(html, /mount-adams-hero\.webp/i);
-  assert.match(html, /Colorized composite using a historic photograph attributed to Nelson Ronsheim/i);
+  assert.match(html, /mount-adams-hero-mobile\.webp/i);
+  assert.match(html, /alt="[^"]*attributed to Nelson Ronsheim[^"]*"/i);
+  assert.doesNotMatch(html, /A planned historical 3D tour of Mount Adams/i);
   assert.match(html, /Training demo unavailable/i);
 
   const quote = await worker.fetch(
