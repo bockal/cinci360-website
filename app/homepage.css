@@ -111,7 +111,6 @@
 .bi-layer-insights::after { background: radial-gradient(ellipse at 53% 74%, #ff4c1888, #e1ab0866 20%, #4480c977 40%, transparent 68%); }
 .bi-layer-copy { padding: clamp(.75rem, 1.4vw, 1.25rem); }
 .bi-layer-copy h3 { color: var(--bi-gold); font-size: .9rem; letter-spacing: .055em; text-transform: uppercase; }
-.bi-layer-copy strong { color: var(--bi-paper); font-size: 1.12rem; }
 .bi-layer-copy p { margin-top: .48rem; font-size: .9375rem; line-height: 1.42; }
 .bi-platform-link { margin-top: 1.1rem; text-align: center; }
 .bi-platform-link a { color: var(--bi-gold); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }

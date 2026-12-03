@@ -8,24 +8,24 @@ const imagePath = "/images/building-intelligence";
 
 const layers = [
   {
-    name: "Object Intelligence",
-    promise: "Know what’s inside.",
+    name: "Object Segmentation",
+    valueHeading: "Find and count assets",
     image: "hp-floral",
     visual: "objects",
     description: "Identify, locate and organize products, assets and equipment. Review scan detections and counts against site records.",
     uses: ["Locate products or equipment", "Review captured object counts", "Create a searchable asset record"],
   },
   {
-    name: "Engineering Intelligence",
-    promise: "Know what fits.",
+    name: "Field Survey",
+    valueHeading: "Plan with measured geometry",
     image: "service-bay",
     visual: "geometry",
     description: "Use measured geometry to evaluate clearances, layouts and potential changes.",
     uses: ["Test layout and storage scenarios", "Review dimensions and clearances", "Support scan-to-BIM and planning"],
   },
   {
-    name: "Knowledge Intelligence",
-    promise: "Know what to do next.",
+    name: "Agent Intel",
+    valueHeading: "Put spatial evidence to work",
     image: "aurora",
     visual: "insights",
     description: "Give teams and compatible AI agents spatial evidence they can use to answer practical questions.",
@@ -124,7 +124,6 @@ export default function Home() {
                 </div>
                 <div className="bi-layer-copy">
                   <h3>{layer.name}</h3>
-                  <p><strong>{layer.promise}</strong></p>
                   <p>{layer.description}</p>
                 </div>
               </article>
@@ -136,11 +135,11 @@ export default function Home() {
 
       <section id="services" className="bi-band bi-light bi-value" aria-labelledby="bi-value-title">
         <div className="bi-wrap">
-          <h2 className="bi-rule-heading" id="bi-value-title">How Building Intelligence creates value</h2>
+          <h2 className="bi-rule-heading" id="bi-value-title">What you can do with a capture</h2>
           <div className="bi-three">
             {layers.map((layer) => (
               <article className="bi-paper-card" key={layer.name}>
-                <h3>{layer.name}</h3>
+                <h3>{layer.valueHeading}</h3>
                 <ul className="bi-checklist">
                   {layer.uses.map((use) => <li key={use}>{use}</li>)}
                 </ul>
