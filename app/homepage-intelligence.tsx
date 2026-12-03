@@ -131,11 +131,10 @@ export default function HomepageIntelligence() {
               <h2 id="bi-bridge-title">The Cinci360 Agent Bridge</h2>
               <p className="bi-bridge-tagline">Turn spatial knowledge into actionable business decisions.</p>
               <p>Compatible AI agents can use the Model Context Protocol (MCP) to search approved captures, check measurements and navigate to evidence. The server provides read-only access.</p>
-              <div className="bi-bridge-links">
-                <a className="bi-button bi-ink-button" href={serverUrl} aria-describedby="bi-mcp-link-note">MCP server <span aria-hidden="true">↗</span></a>
-                <a href={setupUrl}>Connection guide</a>
-              </div>
-              <p id="bi-mcp-link-note" className="bi-mcp-note">Use the server URL in a compatible MCP client.</p>
+              <a className="bi-button bi-ink-button bi-bridge-link" href={setupUrl}>
+                MCP setup guide <span aria-hidden="true">↗</span>
+              </a>
+              <p className="bi-mcp-note">Server URL for MCP clients <code>{serverUrl}</code></p>
             </div>
             <ol className="bi-bridge-flow" aria-label="From real-world capture to AI agents">
               <li className="bi-bridge-stage bi-capture-stage">
