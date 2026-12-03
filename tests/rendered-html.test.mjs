@@ -40,7 +40,8 @@ test("renders production SEO metadata", async () => {
   assert.match(html, /id=["']contact["']/i);
   assert.match(html, /href=["']\/contact["']/i);
   assert.match(html, /Mount Adams tour pending/i);
-  assert.match(html, /Aerial image placeholder/i);
+  assert.match(html, /mount-adams-hero\.webp/i);
+  assert.match(html, /Colorized composite using a historic photograph attributed to Nelson Ronsheim/i);
   assert.match(html, /Training demo unavailable/i);
 
   const quote = await worker.fetch(

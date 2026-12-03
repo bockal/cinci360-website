@@ -89,12 +89,20 @@ export default function Home() {
               <a className="bi-button bi-outline" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <figure className="bi-hero-placeholder">
-            <div className="bi-map" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
+          <figure className="bi-hero-art">
+            <Image
+              src={`${imagePath}/mount-adams-hero.webp`}
+              width={1200}
+              height={675}
+              sizes="(max-width: 760px) 95vw, 55vw"
+              fetchPriority="high"
+              loading="eager"
+              alt="Colorized view of historic Mount Adams, with a Cinci360 surveyor and laser scanner in the lower-left foreground."
+            />
             <figcaption>
               <span>Mount Adams · Cincinnati, Ohio</span>
-              <strong>Aerial image placeholder</strong>
-              <small>Planned guided experience with Nicholas Longworth</small>
+              <strong>A planned historical 3D tour of Mount Adams and Nicholas Longworth’s vineyard story.</strong>
+              <small>Colorized composite using a historic photograph attributed to Nelson Ronsheim.</small>
             </figcaption>
           </figure>
         </div>
