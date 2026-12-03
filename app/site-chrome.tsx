@@ -9,7 +9,7 @@ import "./site-chrome.css";
 import "./homepage-chrome.css";
 
 const primaryNav = [
-  ["Building Intelligence", "https://app.cinci360.com/"],
+  ["LiDAR Surveying", "/3d-laser-scanning-cincinnati"],
   ["Floor Plans", "/floor-plans"],
   ["Scan to Engineering", "/scan-to-bim-revit-cad"],
   ["Due Diligence", "/due-diligence"],
@@ -45,48 +45,25 @@ function HeaderContact({ mobile = false, home = false, onClick }: { mobile?: boo
 }
 
 export function SiteHeader() {
-  const home = usePathname() === "/";
+  const pathname = usePathname();
+  const home = pathname === "/";
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const services = useRef<HTMLDetailsElement>(null);
 
-  const closeNav = () => {
-    setOpen(false);
-    if (services.current) services.current.open = false;
-  };
+  const closeNav = () => setOpen(false);
 
   return <header className={home ? "global-header bi-header" : "global-header"} onKeyDown={(event) => {
-    if (event.key !== "Escape") return;
-    if (services.current?.open) {
-      services.current.open = false;
-      services.current.querySelector("summary")?.focus();
-    } else if (open) {
-      closeNav();
-      menuButton.current?.focus();
-    }
+    if (event.key !== "Escape" || !open) return;
+    closeNav();
+    menuButton.current?.focus();
   }}>
     {home && <a className="bi-skip" href="#main-content">Skip to content</a>}
     <div className="header-brand"><AnimatedBrand/>{home && <span className="bi-brand-label">Building Intelligence</span>}</div>
     <button ref={menuButton} className={open?"global-menu-button open":"global-menu-button"} aria-label="Toggle site navigation" aria-expanded={open} aria-controls="site-primary-nav" onClick={() => open ? closeNav() : setOpen(true)}><span/><span/></button>
     <nav id="site-primary-nav" className={open?"global-nav open":"global-nav"} aria-label="Primary navigation">
-      {home ? <>
-        <a href="#platform" onClick={closeNav}>Platform</a>
-        <a href="#demos" onClick={closeNav}>Demonstrations</a>
-        <details className="bi-nav-services" ref={services} onBlur={(event) => {
-          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-        }}>
-          <summary>Services</summary>
-          <div>
-            <Link href="/3d-laser-scanning-cincinnati" onClick={closeNav}>LiDAR Surveying</Link>
-            {primaryNav.slice(1).map(([label, href]) => <Link key={href} href={href} onClick={closeNav}>{label}</Link>)}
-          </div>
-        </details>
-        <a href="#projects" onClick={closeNav}>Projects</a>
-        <a href="#team" onClick={closeNav}>About</a>
-        <a href="/contact" onClick={closeNav}>Contact</a>
-      </> : primaryNav.map(([label,href])=>href.startsWith("http")
-        ? <a key={href} href={href} onClick={closeNav}>{label}</a>
-        : <Link key={href} href={href} onClick={closeNav}>{label}</Link>)}
+      {primaryNav.map(([label, href]) => (
+        <Link key={href} href={href} onClick={closeNav} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+      ))}
       <HeaderContact home={home} mobile onClick={closeNav}/>
     </nav>
     <HeaderContact home={home}/>
