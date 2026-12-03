@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HomepageIntelligence from "./homepage-intelligence";
 import { HomepageProof } from "./homepage-proof";
 import QuoteConfirmation from "./quote-confirmation";
 import "./homepage.css";
@@ -62,23 +63,6 @@ const demos = [
     status: "Training demo unavailable",
   },
 ];
-
-const bridge = [
-  ["Real-world capture", "Photography and LiDAR"],
-  ["Digital twin", "Geometry, objects and visual evidence"],
-  ["Agent Bridge", "Read-only access through MCP"],
-  ["Compatible AI agents", "Search and interpret the evidence"],
-  ["Business decisions", "Review options and plan next steps"],
-] as const;
-
-const economics = [
-  ["Build retail faster", "Start with a capture of your store and its fixtures, then add a catalog and shopping features."],
-  ["Reduce development costs", "Reuse imagery and geometry across projects. Retain building evidence for replacement-cost estimates by qualified professionals."],
-  ["Simulate the real world", "Use captured layouts as a starting point for robotics, navigation or operations training. Physics and simulation readiness require validation."],
-  ["Bring spaces to life", "Develop interactive sales guides, historical characters, trainers or brand ambassadors. Celebrity likenesses require licensing and separate development."],
-  ["Preserve what exists", "Record physical assets and existing conditions before loss, renovation or replacement."],
-  ["Capture once. Reuse it.", "Carry the same digital environment into new applications as business needs evolve."],
-] as const;
 
 const homeSchema = {
   "@context": "https://schema.org",
@@ -189,54 +173,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="spatial-data" className="bi-band bi-dark bi-data" aria-labelledby="bi-data-title">
-        <div className="bi-wrap bi-data-layout">
-          <div className="bi-orb" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-          <div className="bi-heading">
-            <p className="bi-kicker">The richness of spatial data</p>
-            <h2 id="bi-data-title">A whole world beneath the surface.</h2>
-            <p>Like a galaxy inside a marble, a digital twin gives you a single view into layers of imagery, geometry, depth, objects and spatial relationships.</p>
-            <p className="bi-data-amount"><strong>100M×</strong><span>illustrative data volume</span></p>
-            <p>Compare a <b>1 TB spatial dataset</b> with a <b>10 KB email</b> in decimal units. The ratio compares file sizes only. The usable knowledge depends on how the capture is processed and validated.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="agent-bridge" className="bi-band bi-light bi-bridge" aria-labelledby="bi-bridge-title">
-        <div className="bi-wrap">
-          <div className="bi-heading">
-            <p className="bi-kicker">Cinci360 Agent Bridge · Powered by MCP</p>
-            <h2 id="bi-bridge-title">Turn spatial knowledge into actionable business decisions.</h2>
-            <p>The Model Context Protocol (MCP) gives compatible AI agents a standard way to ask questions about approved captures and retrieve the spatial evidence behind their answers.</p>
-          </div>
-          <ol className="bi-bridge-flow" aria-label="From real-world capture to business decisions">
-            {bridge.map(([title, detail]) => (
-              <li key={title}><strong>{title}</strong><span>{detail}</span></li>
-            ))}
-          </ol>
-          <div className="bi-three bi-bridge-tools">
-            <article className="bi-paper-card"><h3>Find evidence</h3><p>Search rooms or photographed objects and retrieve supporting photos and locations where available.</p></article>
-            <article className="bi-paper-card"><h3>Check geometry</h3><p>Query floor areas, openings or distances where source data permits. Review the capture’s accuracy status and validate critical measurements on site.</p></article>
-            <article className="bi-paper-card"><h3>Review options</h3><p>For example, compare equipment layouts using available geometry. The project team validates assumptions, clearances and decisions.</p></article>
-          </div>
-          <p className="bi-context bi-bridge-link"><a href={`${appUrl}/connector/`}>See how to connect an AI agent <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </section>
-
-      <section id="economics" className="bi-band bi-dark bi-economics" aria-labelledby="bi-economics-title">
-        <div className="bi-wrap">
-          <div className="bi-heading">
-            <p className="bi-kicker">The economics of Building Intelligence</p>
-            <h2 id="bi-economics-title">Why rebuild a world that already exists?</h2>
-            <p>One real-world capture can support a storefront, engineering work, insurance documentation, simulation and AI-enabled experiences. The time and cost savings depend on what your project can reuse.</p>
-          </div>
-          <div className="bi-three bi-economics-grid">
-            {economics.map(([title, copy]) => (
-              <article key={title}><h3>{title}</h3><p>{copy}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomepageIntelligence />
 
       <HomepageProof />
 
