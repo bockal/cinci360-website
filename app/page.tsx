@@ -86,7 +86,11 @@ export default function Home() {
             <p>Immersive 3D environments and spatial tools help you understand, operate and improve real places. Powered by Cinci360’s reality capture, LiDAR surveying and scan-to-engineering services.</p>
             <div className="bi-actions">
               <span className="bi-button bi-unavailable"><span aria-hidden="true">◷</span> Mount Adams tour pending</span>
-              <a className="bi-button bi-outline" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a>
+              <a
+                className="bi-button bi-outline"
+                href={`${appUrl}/walk/?b=cjrc2026&w=walk-f1-v4`}
+                aria-label="View Demo: Cincinnati Junior Rowing Club 3D walkthrough"
+              >View Demo <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
